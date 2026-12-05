@@ -130,6 +130,13 @@ export default function SeoArticle() {
           pająku układasz sekwencje od króla do asa bezpośrednio w kolumnach, a
           gotowe sekwencje znikają ze stołu.
         </p>
+        <p>
+          Chcesz spróbować klasycznej wersji? Zagraj w{" "}
+          <a href="https://darmowy-pasjans-online.pl/">
+            darmowy pasjans online
+          </a>
+          .
+        </p>
 
         <a className="play-link article-play-link" href="/graj/">
           Rozpocznij rozgrywkę <span aria-hidden="true">→</span>

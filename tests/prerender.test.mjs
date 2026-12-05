@@ -16,6 +16,10 @@ test("landing page jest zawarty w wygenerowanym HTML", async () => {
   assert.match(html, /<h2 id="zasady">Jak grać w pasjansa pająka\?<\/h2>/);
   assert.match(html, /<h3>Ile kart ma pasjans pająk\?<\/h3>/);
   assert.match(html, /href="\/graj\/"/);
+  assert.match(
+    html,
+    /<a href="https:\/\/darmowy-pasjans-online\.pl\/">darmowy pasjans online<\/a>/,
+  );
   assert.match(html, /<script type="module"/);
   assert.match(html, /<link rel="stylesheet"/);
 });
@@ -44,7 +48,7 @@ test("strona główna jest jedynym celem indeksacji dla głównej frazy", async 
   assert.ok(!game.toLowerCase().includes(keyword));
   assert.match(game, /<meta name="robots" content="noindex"/);
   assert.equal(
-    game.match(/<link rel="canonical" href="([^"]+)"/)?.[1],
+    game.match(/<link\s+rel="canonical"\s+href="([^"]+)"/)?.[1],
     `${homeUrl}graj/`,
   );
   assert.deepEqual(
@@ -73,9 +77,12 @@ test("dane strukturalne i grafika udostępniania wskazują właściwe zasoby", a
   assert.equal(game.isAccessibleForFree, true);
   assert.equal(game.offers.price, 0);
 
-  assert.equal(html.match(/property="og:url" content="([^"]+)"/)?.[1], homeUrl);
   assert.equal(
-    html.match(/property="og:image" content="([^"]+)"/)?.[1],
+    html.match(/property="og:url"\s+content="([^"]+)"/)?.[1],
+    homeUrl,
+  );
+  assert.equal(
+    html.match(/property="og:image"\s+content="([^"]+)"/)?.[1],
     `${homeUrl}og-card.png`,
   );
   const png = await readDist("og-card.png");
