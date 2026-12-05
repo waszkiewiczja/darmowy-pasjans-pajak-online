@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>Darmowy pasjans pająk online</title>
+  <defs>
+    <path id="spade" d="M0-33C-8-19-30-9-30 8c0 15 16 22 27 12-1 8-5 13-9 16h24c-4-3-8-8-9-16 11 10 27 3 27-12C30-9 8-19 0-33Z"/>
+  </defs>
+  <path fill="#1a3c6b" d="M0 0h1200v630H0z"/>
+  <rect x="25" y="25" width="1150" height="580" rx="31" fill="none" stroke="#e9ca7a" stroke-opacity=".36" stroke-width="2"/>
+  <circle cx="927" cy="304" r="208" fill="none" stroke="#f5f4ed" stroke-opacity=".2" stroke-width="2"/>
+  <circle cx="927" cy="304" r="170" fill="none" stroke="#f5f4ed" stroke-opacity=".2" stroke-width="2"/>
+  <path d="m1052 101 5 13 13 5-13 5-5 13-5-13-13-5 13-5Zm-288 343 5 12 12 5-12 5-5 12-5-12-12-5 12-5Z" fill="#e9ca7a"/>
+  <rect x="88" y="133" width="58" height="58" rx="14" fill="#e9ca7a"/>
+  <use href="#spade" transform="translate(117 162) scale(.52)" fill="#1a3c6b"/>
+  <g font-family="Georgia, serif" font-size="76" fill="#fffdf6">
+    <text x="88" y="282">Darmowy pasjans</text>
+    <text x="88" y="365">pająk online</text>
+  </g>
+  <text x="91" y="438" font-family="Arial, sans-serif" font-size="29" fill="#e9ca7a">1, 2 lub 4 kolory · bez rejestracji</text>
+  <g transform="translate(851 304) rotate(-18)">
+    <rect x="-76" y="-118" width="155" height="245" rx="16" fill="#112b4c"/>
+    <rect x="-80" y="-123" width="155" height="245" rx="16" fill="#f5f4ed"/>
+    <rect x="-72" y="-115" width="139" height="229" rx="10" fill="#266a5c"/>
+    <rect x="-64" y="-107" width="123" height="213" rx="7" fill="none" stroke="#e9ca7a" stroke-width="2"/>
+    <use href="#spade" fill="#e9ca7a"/>
+  </g>
+  <g transform="translate(990 310) rotate(13)" fill="#204b42">
+    <rect x="-76" y="-118" width="155" height="245" rx="16" fill="#112b4c"/>
+    <rect x="-80" y="-123" width="155" height="245" rx="16" fill="#fffdf6"/>
+    <use href="#spade" transform="scale(1.22)"/>
+    <g font-family="Georgia, serif" font-size="32" font-weight="bold">
+      <text x="-65" y="-83">A</text>
+      <text x="-61" y="-80" transform="rotate(180)">A</text>
+    </g>
+    <use href="#spade" transform="translate(-53 -71) scale(.23)"/>
+    <use href="#spade" transform="translate(49 70) rotate(180) scale(.23)"/>
+  </g>
+</svg>

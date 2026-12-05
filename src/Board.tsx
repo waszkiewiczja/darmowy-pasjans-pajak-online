@@ -1,6 +1,5 @@
 import { useState, useCallback } from "react";
 import type { GameState, DragItem, SuitCount } from "./types";
-import SeoArticle from "./SeoArticle";
 import {
   createGame,
   dealFromStock,
@@ -13,7 +12,6 @@ import { useDragAndDrop } from "./useDragAndDrop";
 export default function Board() {
   const [game, setGame] = useState<GameState>(() => createGame(1));
   const [selectedCard, setSelectedCard] = useState<DragItem | null>(null);
-  const [showArticle, setShowArticle] = useState(false);
 
   const handleNewGame = (suits?: SuitCount) => {
     setGame(createGame(suits ?? game.suitCount));
@@ -74,10 +72,10 @@ export default function Board() {
       {/* Header */}
       <div className="board-header">
         <h1>
-          <button
-            className="gear-btn"
-            onClick={() => setShowArticle(true)}
-            aria-label="Informacje"
+          <a
+            className="back-link"
+            href="/"
+            aria-label="Wróć do strony głównej i zasad gry"
           >
             <svg
               width="20"
@@ -89,10 +87,10 @@ export default function Board() {
               strokeLinecap="round"
               strokeLinejoin="round"
             >
-              <circle cx="12" cy="12" r="3" />
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
             </svg>
-          </button>{" "}
+          </a>{" "}
           Pasjans Pająk
         </h1>
         <div className="board-controls">
@@ -201,21 +199,6 @@ export default function Board() {
           </div>
         ))}
       </div>
-
-      {/* SEO Article Modal */}
-      {showArticle && (
-        <div className="modal-overlay" onClick={() => setShowArticle(false)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <button
-              className="modal-close"
-              onClick={() => setShowArticle(false)}
-            >
-              ×
-            </button>
-            <SeoArticle />
-          </div>
-        </div>
-      )}
 
       {/* Win overlay */}
       {game.won && (
